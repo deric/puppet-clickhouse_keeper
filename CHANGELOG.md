@@ -3,9 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
-## Unreleased
+## Release 2.1.0 (2026-12-10)
 
   - Add `restart_on_upgrade` parameter (default: `true`), restart service when package is upgraded
+  - Add CentOS 10, RedHat 10 to supported operating systems
+  - Drop EOL operating systems: CentOS 8, OracleLinux 8, Scientific 7, Debian 11
+
+  [Full changelog](https://github.com/deric/puppet-clickhouse_keeper/compare/v2.0.0...v2.1.0)
 
 ## Release 2.0.0 (2026-11-26)
 
