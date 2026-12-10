@@ -167,6 +167,24 @@ describe 'clickhouse_keeper' do
         },
       ).that_subscribes_to('Concat[/etc/clickhouse-keeper/keeper_config.xml]')
     }
+
+    it {
+      is_expected.to contain_service('clickhouse-keeper').that_subscribes_to('Package[clickhouse-keeper]')
+    }
+  end
+
+  context 'do not restart service on package upgrade' do
+    let(:params) do
+      { restart_on_upgrade: false }
+    end
+
+    it {
+      is_expected.to contain_service('clickhouse-keeper').that_requires('Package[clickhouse-keeper]')
+    }
+
+    it {
+      is_expected.not_to contain_service('clickhouse-keeper').that_subscribes_to('Package[clickhouse-keeper]')
+    }
   end
 
   context 'do not manage service' do

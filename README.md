@@ -53,6 +53,7 @@ clickhouse_keeper::address: "%{facts.fqdn}"
 - `service_name`
 - `service_enable`
 - `service_ensure`
+- `restart_on_upgrade` Restart service when the package is upgraded (default: `true`)
 - `tcp_port`  Port for client connections
 - `tcp_port_secure` SSL port, requires valid certificates
 - `certificate` Path to public ssl certificate
