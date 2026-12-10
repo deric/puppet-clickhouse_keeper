@@ -49,6 +49,9 @@ The following parameters are available in the `clickhouse_keeper` class:
 * [`cluster`](#-clickhouse_keeper--cluster)
 * [`manage_config`](#-clickhouse_keeper--manage_config)
 * [`manage_repo`](#-clickhouse_keeper--manage_repo)
+* [`apt_pin`](#-clickhouse_keeper--apt_pin)
+* [`pin_priority`](#-clickhouse_keeper--pin_priority)
+* [`pin_packages`](#-clickhouse_keeper--pin_packages)
 * [`manage_package`](#-clickhouse_keeper--manage_package)
 * [`manage_user`](#-clickhouse_keeper--manage_user)
 * [`manage_service`](#-clickhouse_keeper--manage_service)
@@ -75,6 +78,7 @@ The following parameters are available in the `clickhouse_keeper` class:
 * [`service_name`](#-clickhouse_keeper--service_name)
 * [`service_enable`](#-clickhouse_keeper--service_enable)
 * [`service_ensure`](#-clickhouse_keeper--service_ensure)
+* [`restart_on_upgrade`](#-clickhouse_keeper--restart_on_upgrade)
 * [`tcp_port`](#-clickhouse_keeper--tcp_port)
 * [`tcp_port_secure`](#-clickhouse_keeper--tcp_port_secure)
 * [`certificate`](#-clickhouse_keeper--certificate)
@@ -127,6 +131,30 @@ Data type: `Boolean`
 Whether APT/RPM repository should be managed by Puppet
 
 Default value: `true`
+
+##### <a name="-clickhouse_keeper--apt_pin"></a>`apt_pin`
+
+Data type: `Optional[String[1]]`
+
+Version to pin `pin_packages` to (Debian only, requires `manage_repo`)
+
+Default value: `undef`
+
+##### <a name="-clickhouse_keeper--pin_priority"></a>`pin_priority`
+
+Data type: `Integer`
+
+APT pin priority
+
+Default value: `1001`
+
+##### <a name="-clickhouse_keeper--pin_packages"></a>`pin_packages`
+
+Data type: `Array[String[1]]`
+
+Packages the pin applies to
+
+Default value: `['clickhouse-keeper', 'clickhouse-common-static']`
 
 ##### <a name="-clickhouse_keeper--manage_package"></a>`manage_package`
 
@@ -335,6 +363,15 @@ Data type: `String`
 
 
 Default value: `'running'`
+
+##### <a name="-clickhouse_keeper--restart_on_upgrade"></a>`restart_on_upgrade`
+
+Data type: `Boolean`
+
+Whether the service should be restarted when the package is upgraded
+(requires `manage_package` and `manage_service`)
+
+Default value: `true`
 
 ##### <a name="-clickhouse_keeper--tcp_port"></a>`tcp_port`
 

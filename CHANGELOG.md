@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 
+## Unreleased
+
+  - Add `restart_on_upgrade` parameter (default: `true`), restart service when package is upgraded
+
 ## Release 2.0.0 (2026-11-26)
 
   - Add `apt_pin`, `pin_priority` and `pin_packages` parameters for pinning package versions (Debian)

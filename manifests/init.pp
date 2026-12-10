@@ -45,6 +45,9 @@
 # @param service_name
 # @param service_enable
 # @param service_ensure
+# @param restart_on_upgrade
+#    Whether the service should be restarted when the package is upgraded
+#    (requires `manage_package` and `manage_service`)
 # @param tcp_port
 #    Port for client connections
 # @param tcp_port_secure
@@ -98,6 +101,7 @@ class clickhouse_keeper (
   String $service_name = 'clickhouse-keeper',
   String $service_ensure = 'running',
   Boolean $service_enable = true,
+  Boolean $restart_on_upgrade = true,
   Integer $raft_port = 9234,
   Optional[Integer] $tcp_port_secure = undef,
   Optional[Integer] $prometheus_port = undef,
@@ -206,21 +210,26 @@ class clickhouse_keeper (
   }
 
   if $manage_service {
+    $config_subscribe = $manage_config ? {
+      true    => [Concat["${config_dir}/${config_file}"]],
+      default => [],
+    }
+
+    $package_subscribe = ($manage_package and $restart_on_upgrade) ? {
+      true    => Package[$packages],
+      default => [],
+    }
+
     service { $service_name:
-      ensure  => $service_ensure,
-      enable  => $service_enable,
-      require => Class['Clickhouse_keeper::Config'],
+      ensure    => $service_ensure,
+      enable    => $service_enable,
+      require   => Class['Clickhouse_keeper::Config'],
+      subscribe => flatten([$config_subscribe, $package_subscribe]),
     }
 
     if $manage_package {
       Service <| title == $service_name |> {
         require => Package[$packages],
-      }
-    }
-
-    if $manage_config {
-      Service <| title == $service_name |> {
-        subscribe => Concat["${config_dir}/${config_file}"],
       }
     }
   }
